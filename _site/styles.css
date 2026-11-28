@@ -775,6 +775,7 @@ body.nav-fixed > footer.footer {
 
 .back-to-top {
   position: fixed;
+  z-index: 1000;
   right: 1rem;
   bottom: 1rem;
   padding: 0.45rem 0.65rem;
