@@ -98,10 +98,6 @@ Yeon, J., **Jeon, S.**, Kim, J., Okocha, M. U., Park, S., Perera, A., Jin, Y., &
 # CONFERENCE PRESENTATIONS
 
 ::: {.cv-citation}
-**Jeon, S.**, Cochran, J., Cloudy, J., Zhao, W., & Porter, L. (2026, Nov). *Aural brotherhood: The homosocial path from loneliness to cause-based hostility in the podcast infrastructure.* Association of Internet Researchers Annual Conference, Mexico City, Mexico.
-:::
-
-::: {.cv-citation}
 Kim, S., Song, N., **Jeon, S.**, Ni, Y., Ahn, S., Olenick, J., Liao, M., Robinson, D., & Bales, E. (2026, Aug). *Friend or foe: AI agents as catalysts for ad hoc team development.* Association for Education in Journalism and Mass Communication (AEJMC) Annual Conference, New Orleans, Louisiana.
 :::
 

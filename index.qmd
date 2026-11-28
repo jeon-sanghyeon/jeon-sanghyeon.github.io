@@ -2,6 +2,7 @@
 title: "Sanghyeon Jeon"
 title-block-style: none
 page-layout: full
+toc: false
 ---
 
 ::::::::::::: profile-layout
@@ -50,11 +51,17 @@ Athens, GA, United States
 :::::::::::
 
 ::: profile-main
-## About
+## About Me
 
-I am broadly interested in how people experience, interpret, and respond to media and information, particularly the cognitive and affective processes that shape these responses. I am also interested in how these processes can be conceptualized and measured across different methodological approaches.
+I study how communication technologies shape human experiences, social interactions, and the ways we engage with the world.
 
-Ultimately, I hope to use this understanding to explore how communication and media environments can be designed and shaped to better support individual well-being and positive social outcomes.
+I am a Ph.D. student in the Department of Advertising and Public Relations at the Grady College of Journalism and Mass Communication. Drawing on media psychology and communication theory, my research examines the psychological and social processes underlying human engagement with emerging technologies.
+
+I am particularly interested in how technological affordances influence communication processes and how these processes translate into broader societal outcomes. I hope to use this knowledge to help shape media environments that better support individual and societal well-being.
+
+Through my affiliations with the [Center for Advanced Computer-Human Ecosystems (CACHE)](https://ugavr.com), the [Brain, Body, and Media (BBAM) Lab](https://bbamlab.com), and the [Digital Media Attention and Cognition (DMAC) Lab](https://dmaclab.com), I explore diverse methodological approaches to understanding human communication across digital media environments.
+
+My current research explores these questions in the contexts of social media, immersive technologies, and artificial intelligence. For more details about my research, please see my [CV](https://jeon-sanghyeon.github.io/cv).
 
 *\* I love capturing beautiful landscapes and everyday moments. If you'd like to see my work, feel free to check out my photos* [here](https://sanghyeon1.myportfolio.com)!\*
 

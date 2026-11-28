@@ -22,7 +22,7 @@
   --page-bg: #f7f7f6;
   --surface-bg: #fbfbfa;
   --text-primary: #2a2b2b;
-  --text-muted: #6f7273;
+  --text-muted: #686b6c;
   --rule: #d9d9d6;
   --link: #4f6f84;
   --link-hover: #35586f;
@@ -49,6 +49,10 @@ body {
   color: var(--text-primary);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: var(--font-reading);
   font-optical-sizing: auto;
@@ -58,6 +62,13 @@ body {
 
 main.content {
   max-width: var(--site-content-width);
+}
+
+/* Home only: let the profile grid own its width. */
+main.content:has(.profile-layout) {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Identity / site title */
@@ -86,11 +97,11 @@ textarea {
 }
 
 .navbar {
-  background: var(--nav-bg) !important;
+  background: var(--page-bg) !important;
   box-shadow: none;
   border-bottom: 1px solid var(--rule);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .navbar .navbar-brand,
@@ -121,6 +132,7 @@ a {
   color: var(--link);
   text-decoration-color: color-mix(in srgb, var(--link) 52%, transparent);
   text-underline-offset: 0.14em;
+  transition: color 150ms ease;
 }
 
 a:hover,
@@ -158,18 +170,20 @@ body.quarto-dark code:not(pre code) {
    ------------------------------------------------------------------------- */
 
 .profile-layout {
-  width: min(100%, 1120px);
-  margin: clamp(1.5rem, 4vw, 3.5rem) auto 0;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  margin: 2.75rem auto 0;
+  padding-inline: 24px;
+  padding-bottom: 2.5rem;
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: clamp(2.25rem, 5vw, 5rem);
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 56px;
   align-items: start;
 }
 
 .profile-panel {
-  position: sticky;
-  top: 5.25rem;
+  position: static;
   min-width: 0;
   font-family: var(--font-ui);
   color: var(--text-primary);
@@ -190,7 +204,7 @@ body.quarto-dark code:not(pre code) {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-size: 4rem;
   font-weight: 700;
   letter-spacing: -0.045em;
   color: var(--text-muted);
@@ -210,14 +224,14 @@ body.quarto-dark code:not(pre code) {
 }
 
 .profile-identity {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0;
 }
 
 .profile-name {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.2vw, 2rem);
-  line-height: 1.08;
+  font-size: 1.875rem;
+  line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text-primary);
@@ -225,7 +239,7 @@ body.quarto-dark code:not(pre code) {
 
 .profile-role {
   display: block;
-  margin: 0 0 0.22rem;
+  margin: 0 0 0.15rem;
   font-family: var(--font-ui);
   font-size: 0.95rem;
   line-height: 1.35;
@@ -234,7 +248,7 @@ body.quarto-dark code:not(pre code) {
 }
 
 .profile-affiliation {
-  margin: 0;
+  margin-top: 0.15rem;
   font-family: var(--font-ui);
   font-size: 0.9rem;
   line-height: 1.4;
@@ -250,7 +264,7 @@ body.quarto-dark code:not(pre code) {
 }
 
 .profile-location {
-  margin-top: 0.38rem;
+  margin-top: 0;
   font-family: var(--font-ui);
   font-size: 0.85rem;
   line-height: 1.4;
@@ -263,14 +277,15 @@ body.quarto-dark code:not(pre code) {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.12rem;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .profile-contact-item {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
-  padding: 0.25rem 0;
+  min-height: 1rem;
+  padding: 0.15rem 0;
+  line-height: 1;
   font-family: var(--font-ui);
   font-size: 0.96rem;
   font-weight: 500;
@@ -280,6 +295,7 @@ body.quarto-dark code:not(pre code) {
 .profile-contact-item::after {
   content: "↗";
   margin-left: 0.35rem;
+  margin-right: 0.35rem;
   font-size: 0.78em;
   opacity: 0.58;
 }
@@ -287,12 +303,13 @@ body.quarto-dark code:not(pre code) {
 .profile-contact-item[href^="mailto:"]::after {
   content: "↗";
   margin-left: 0.35rem;
+  margin-right: 0.63rem;
 }
 
 .profile-note {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--rule);
+  margin-top: 0.85rem;
+  padding-top: 0;
+  border: none;
   color: var(--text-muted);
   font-size: 0.88rem;
   line-height: 1.45;
@@ -300,45 +317,70 @@ body.quarto-dark code:not(pre code) {
 
 .profile-main {
   min-width: 0;
-  max-width: 760px;
-  font-size: clamp(1rem, 0.97rem + 0.12vw, 1.08rem);
-  line-height: 1.58;
+  width: 100%;
+  max-width: 720px;
+  font-size: 1.0625rem;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.profile-main p {
+  margin-top: 0;
+  margin-bottom: 1.15em;
+}
+
+.profile-main > p:first-of-type {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.15rem;
 }
 
 .profile-main > :first-child {
   margin-top: 0;
 }
 
+.profile-main > :last-child {
+  margin-bottom: 0;
+}
+
+.profile-main h1 {
+  font-size: 1.85rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
 .profile-main h2 {
-  margin-top: clamp(2rem, 5vw, 3.25rem);
+  margin-top: 2rem;
   margin-bottom: 0.7rem;
   padding-bottom: 0.28rem;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-reading);
-  font-size: clamp(1.12rem, 1.02rem + 0.4vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: 0.015em;
+  border-bottom-color:
+  color-mix(in srgb, var(--rule) 80%, transparent);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-/* Tablet: keep the profile beside the prose, but give prose priority. */
-@media (max-width: 900px) {
-  .profile-layout {
-    grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
-    gap: clamp(1.75rem, 4vw, 3rem);
-  }
-
-  .profile-panel {
-    top: 4.75rem;
-  }
+.profile-main h3 {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  font-weight: 600;
 }
 
 /* Mobile: identity first, content second. Photo + identity sit side-by-side
    when there is enough width, and gracefully collapse on narrow phones. */
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   .profile-layout {
     display: block;
-    margin-top: 1.15rem;
-    padding-inline: 0;
+    max-width: 720px;
+    margin: 1.5rem auto 0;
+    padding-inline: 20px;
+    padding-bottom: 1.75rem;
   }
 
   .profile-panel {
@@ -347,9 +389,9 @@ body.quarto-dark code:not(pre code) {
     grid-template-columns: 88px minmax(0, 1fr);
     column-gap: 1rem;
     align-items: center;
-    padding-bottom: 1.35rem;
+    padding-bottom: 0;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: none;
   }
 
   .profile-avatar,
@@ -371,8 +413,9 @@ body.quarto-dark code:not(pre code) {
   }
 
   .profile-name {
-    font-size: clamp(1.5rem, 6.4vw, 1.82rem);
-    margin-bottom: 0.42rem;
+    font-size: 1.625rem;
+    overflow-wrap: anywhere;
+    margin-bottom: 0.3rem;
   }
 
   .profile-role {
@@ -385,31 +428,31 @@ body.quarto-dark code:not(pre code) {
   }
 
   .profile-location {
-    margin-top: 0.3rem;
+    margin-top: 0;
     font-size: 0.82rem;
   }
 
   .profile-contact {
     grid-column: 1 / -1;
     grid-row: 2;
-    margin-top: 1rem;
+    margin-top: 0.85rem;
     margin-bottom: 0;
   }
 
   .profile-contact p {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem 0.55rem;
+    gap: 0.45rem 0.45rem;
     margin: 0;
   }
 
   .profile-contact-item {
     min-height: 0;
-    padding: 0.3rem 0.7rem;
+    padding: 0.2rem 0.7rem;
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: var(--surface-bg);
-    line-height: 1;
+    line-height: 1.2;
   }
 
   .profile-note {
@@ -417,11 +460,14 @@ body.quarto-dark code:not(pre code) {
     grid-row: 3;
     margin-top: 0.8rem;
     padding-top: 0;
-    border-top: 0;
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0.65rem;
   }
 
   .profile-main {
     max-width: none;
+    font-size: 1rem;
   }
 
   .profile-main h2 {
@@ -462,8 +508,7 @@ body.quarto-dark code:not(pre code) {
 }
 
 .navbar {
-  position: sticky;
-  top: 0;
+  /* Quarto controls header positioning. */
   min-height: var(--navbar-height);
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
@@ -511,26 +556,137 @@ body.quarto-dark code:not(pre code) {
 /* Footer */
 .page-footer,
 footer.footer {
+  background: var(--page-bg) !important;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.4;
-  border-top-color: var(--rule) !important;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  border: none !important;
+  box-shadow: none;
+  padding: 0;
 }
 
-/* Quarto-generated footer layout */
+/* Footer content geometry */
 .nav-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  position: relative;
+
   min-height: 0;
+  margin: 0 auto;
+  padding: 1rem 24px;
+
+  align-items: center;
+  gap: 0.5rem;
+  border: none !important;
 }
 
+.nav-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 60px;
+  height: 1px;
+  background: var(--rule);
+  opacity: 0.65;
+}
+
+/* Consistent vertical alignment */
 .nav-footer-left,
 .nav-footer-center,
 .nav-footer-right {
-  margin-top: 0;
-  margin-bottom: 0.35rem;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0;
+  align-self: center;
 }
 
-.nav-footer-center {
-  margin-top: 0.5rem !important;
+/* Remove default paragraph spacing */
+.nav-footer p {
+  margin: 0;
+}
+
+/* Quiet footer links */
+.nav-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav-footer a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* Mobile footer */
+@media (max-width: 800px) {
+  footer.footer,
+  .page-footer {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .nav-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 0 !important;
+    height: auto !important;
+
+    padding: 0.65rem 20px 0.75rem !important;
+    gap: 0;
+  }
+
+/* Hide unused Quarto footer columns */
+  .nav-footer-left,
+  .nav-footer-right {
+    display: none !important;
+  }
+
+  .nav-footer-center {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-height: 0 !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: center;
+  }
+
+  .nav-footer p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4;
+  }
+
+  .nav-footer::before {
+    left: 32px;
+    right: 32px;
+  }
+}
+
+/* Keep the footer at the bottom of short pages */
+
+body.nav-fixed {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.nav-fixed > #quarto-content {
+  flex: 1 0 auto;
+}
+
+body.nav-fixed > footer.footer {
+  flex-shrink: 0;
+  margin-top: auto;
 }
 
 /* Hide only Quarto's automatically generated page title block.
@@ -566,8 +722,7 @@ footer.footer {
    three-bar glyph with a quieter two-line icon. */
 .navbar-toggler {
   box-sizing: border-box;
-  display: inline-grid;
-  place-items: center;
+  text-align: center;
   width: 2rem;
   height: 2rem;
   min-width: 2rem;
