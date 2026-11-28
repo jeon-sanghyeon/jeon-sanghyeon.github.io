@@ -18,6 +18,10 @@ format:
       - left=0.75in
       - right=0.75in
     include-in-header: cv/cv-style.tex
+    colorlinks: true
+    linkcolor: black
+    urlcolor: black
+    citecolor: black
 filters:
   - cv/cv.lua
 cv-surname: "JEON"
@@ -74,15 +78,15 @@ Feb 2018
 # JOURNAL PUBLICATIONS
 
 ::: {.cv-citation}
-**Jeon, S.**, & Lee, J. (2020). News shift from Facebook to YouTube: An application of actor-network theory to semantic network analysis of IT news articles. *Korean Journal of Broadcasting and Telecommunication Research, 111*, 110–151. http://doi.org/10.22876/kjbtr.2020.111.004
+**Jeon, S.**, & Lee, J. (2020). News shift from Facebook to YouTube: An application of actor-network theory to semantic network analysis of IT news articles. *Korean Journal of Broadcasting and Telecommunication Research, 111*, 110–151. [http://doi.org/10.22876/kjbtr.2020.111.004](http://doi.org/10.22876/kjbtr.2020.111.004)
 :::
 
 ::: {.cv-citation}
-**Jeon, S.**, Kim, H., Zhang, X., Kim, J., & Cho, S. (2019). Why am I hesitating not to buy? The dilemma of a boycott - Effects of corporate unethical violations on individuals’ boycott behavior. *Journal of Public Relations, 23*(2), 141–181. https://doi.org/10.15814/jpr.2019.23.2.141
+**Jeon, S.**, Kim, H., Zhang, X., Kim, J., & Cho, S. (2019). Why am I hesitating not to buy? The dilemma of a boycott - Effects of corporate unethical violations on individuals’ boycott behavior. *Journal of Public Relations, 23*(2), 141–181. [https://doi.org/10.15814/jpr.2019.23.2.141](https://doi.org/10.15814/jpr.2019.23.2.141)
 :::
 
 ::: {.cv-citation}
-**Jeon, S.**, Kim, H., Zhang, X., Kim, J., & Cho, S. (2018). Factors influencing Korean young adults’ intentions to prevent diabetes. *The Korean Journal of Advertising and Public Relations, 20*(4), 231–273. https://doi.org/10.16914/kjapr.2018.20.4.231
+**Jeon, S.**, Kim, H., Zhang, X., Kim, J., & Cho, S. (2018). Factors influencing Korean young adults’ intentions to prevent diabetes. *The Korean Journal of Advertising and Public Relations, 20*(4), 231–273. [https://doi.org/10.16914/kjapr.2018.20.4.231](https://doi.org/10.16914/kjapr.2018.20.4.231)
 :::
 
 # MANUSCRIPTS UNDER REVIEW
