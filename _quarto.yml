@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  post-render:
+    - python3 theme-fix.py
 
 website:
   title: "jeon."
