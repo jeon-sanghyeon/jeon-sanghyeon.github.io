@@ -191,7 +191,8 @@ body.quarto-dark code:not(pre code) {
 
 .profile-avatar,
 .profile-photo {
-  width: min(100%, 220px);
+  width: 220px;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
   margin-bottom: 1.25rem;
   border-radius: 50%;
