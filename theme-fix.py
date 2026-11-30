@@ -1,6 +1,6 @@
-from pathlib import Path
 import os
 import re
+from pathlib import Path
 
 output_dir = Path(
     os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site")
